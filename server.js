@@ -34,7 +34,7 @@ app.get('/api/tasks/:id', (req, res) => {
  * Create a new task
  */
 app.post('/api/tasks', (req, res) => {
-  const { id, title, description, completed, createdAt, updatedAt } = req.body;
+  const { id, title, description, completed, createdAt, updatedAt, dueDate } = req.body;
   
   if (!id || !title) {
     return res.status(400).json({ error: 'ID and title are required' });
@@ -47,6 +47,7 @@ app.post('/api/tasks', (req, res) => {
     completed: completed || false,
     createdAt: createdAt || new Date().toISOString(),
     updatedAt: updatedAt || new Date().toISOString(),
+    dueDate: dueDate || null,
   };
 
   tasks.push(newTask);
